@@ -270,7 +270,7 @@ def add_prediction_intervals(predictions_df, prior_errors=None):
 
         if pd.notna(pred) and history:
             errors = np.asarray(history[-CI_N:], dtype=float)
-            halfwidth = CI_K * float(np.quantile(np.abs(errors), 1 - CI_ALPHA / 2))
+            halfwidth = CI_K * float(np.quantile(np.abs(errors), 1 - CI_ALPHA))
             output.at[idx, "CI_lower"] = float(pred - halfwidth)
             output.at[idx, "CI_upper"] = float(pred + halfwidth)
 
