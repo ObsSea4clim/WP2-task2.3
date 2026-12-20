@@ -372,7 +372,7 @@ def add_interval_stuck_qc(predictions, reference, test_start, model, scaler, win
 
         error = float(actual - pred)
         residuals = np.asarray(history[-CI_N:], dtype=float)
-        halfwidth = CI_K * float(np.quantile(np.abs(residuals), 1 - CI_ALPHA / 2))
+        halfwidth = CI_K * float(np.quantile(np.abs(residuals), 1 - CI_ALPHA))
         lower, upper = pred - halfwidth, pred + halfwidth
         
         inside = bool(lower <= actual <= upper)
